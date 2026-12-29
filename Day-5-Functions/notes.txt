@@ -1,0 +1,327 @@
+1. What is a function?
+A function is a reusable block of code that performs a specific task.
+
+Imagine you need to add two numbers 10 times.
+
+Without a function, you'd repeatedly write the same logic.
+
+With a function, you write the logic once and call it whenever required.
+
+Basic syntax:
+def function_name():
+    # function body
+    statements
+
+
+Example:
+def greet():
+    print("Hello, welcome to Python!")
+
+greet()
+
+
+Output:
+Hello, welcome to Python!
+
+
+Understanding the code:
+- def – Keyword used to define a function.
+- greet – Function name.
+- () – Parentheses for parameters.
+- : – Starts the function body.
+- greet() – Calls or executes the function.
+Important: Defining a function does not execute it. You must call it.
+2. Function with parameters
+Parameters allow us to pass information into a function.
+
+Example:
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Subham")
+greet("Rahul")
+
+
+Output:
+Hello, Subham!
+Hello, Rahul!
+
+
+Here:
+- name is a parameter.
+- "Subham" and "Rahul" are arguments.
+Parameter vs Argument
+Parameter	Argument
+Variable defined in function declaration	Actual value passed during function call
+name	"""Subham"""
+3. Function with multiple parameters
+You can pass multiple parameters to a function.
+def add(a, b):
+    result = a + b
+    print(result)
+
+add(10, 20)
+add(50, 100)
+
+
+Output:
+30
+150
+
+
+Another example:
+def calculate_bill(price, quantity):
+    total = price * quantity
+    print("Total bill:", total)
+
+calculate_bill(100, 5)
+
+
+Output: Total bill: 500
+4. Return statement
+Very important
+The return statement sends a result back to the caller.
+
+Compare these two examples.
+
+Example A – Using print
+def add(a, b):
+    print(a + b)
+
+result = add(10, 20)
+print(result)
+
+
+Output:
+30
+None
+
+
+Why None?
+
+Because the function prints the result but doesn't return anything.
+
+Example B – Using return
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)
+
+
+Output:
+30
+
+
+The returned value can be reused in other calculations.
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+final_result = result * 2
+
+print(final_result)
+
+
+Output: 60
+
+Interview question: Difference between print and return?
+- print() displays information on the screen.
+- return sends a value back to the caller.
+- A function without an explicit return statement returns None.
+5. Types of function arguments
+Python supports several ways of passing arguments.
+A. Positional arguments
+Values are assigned based on their position.
+def employee(name, age):
+    print(name, age)
+
+employee("Rahul", 25)
+
+
+B. Keyword arguments
+You explicitly mention parameter names.
+def employee(name, age):
+    print(name, age)
+
+employee(age=25, name="Rahul")
+
+
+Output:
+Rahul 25
+
+
+Notice that the order doesn't matter when using keyword arguments.
+C. Default arguments
+You can provide default values for parameters.
+def greet(name="Guest"):
+    print(f"Hello, {name}")
+
+greet()
+greet("Rahul")
+
+
+Output:
+Hello, Guest
+Hello, Rahul
+
+
+This is useful when a parameter is optional.
+D. Variable-length arguments – *args
+Use *args when you don't know how many positional arguments will be passed.
+def add_numbers(*args):
+    total = 0
+
+    for num in args:
+        total += num
+
+    return total
+
+print(add_numbers(10, 20))
+print(add_numbers(10, 20, 30, 40))
+
+
+Output:
+30
+100
+
+
+args collects the arguments into a tuple.
+E. Variable-length keyword arguments – **kwargs
+Use **kwargs when you want to accept multiple keyword arguments.
+
+def employee_details(**kwargs):
+    for key, value in kwargs.items():
+        print(key, ":", value)
+
+employee_details(
+    name="Rahul",
+    age=25,
+    department="Engineering"
+)
+
+
+Output:
+name : Rahul
+age : 25
+department : Engineering
+
+
+kwargs collects the arguments into a dictionary.
+Quick comparison
+Feature	*args	**kwargs
+Accepts	Multiple positional arguments	Multiple keyword arguments
+Data structure	Tuple	Dictionary
+Example	func(10, 20)	"func(name=""Rahul"")"
+
+6. Variable scope: Local vs Global
+Scope determines where a variable can be accessed.
+Local variable
+A variable created inside a function.
+def greet():
+    message = "Hello Python"
+    print(message)
+
+greet()
+
+
+You cannot directly access message outside this function.
+Global variable
+A variable created outside a function.
+name = "Subham"
+
+def greet():
+    print(name)
+
+greet()
+
+
+Output: Subham
+Using the global keyword
+You can modify a global variable using global.
+count = 0
+
+def increment():
+    global count
+    count += 1
+
+increment()
+print(count)
+
+
+Output: 1
+
+Backend recommendation: Prefer passing values through parameters and returning results instead of modifying global variables unnecessarily. This makes code easier to test and maintain.
+7. Lambda functions
+A lambda is a small anonymous function.
+
+Normal function:
+def square(num):
+    return num * num
+
+
+Lambda equivalent:
+square = lambda num: num * num
+
+print(square(5))
+
+
+Output: 25
+
+Lambda functions are useful for small operations, particularly with sorting, filtering, and mapping.
+
+Don't use lambda for complicated business logic.
+8. Python vs Golang functions
+Since you already have Golang experience, understand these differences.
+Feature	Python	Go
+Function keyword	def	func
+Return type declaration	Usually not required	Required in signature
+Multiple return values	Supported	Supported
+Default parameters	Supported	Not supported natively
+Named arguments	Supported	Not supported
+Variadic arguments	*args	...
+Anonymous functions	lambda / def	func literals
+Example:
+
+Python:
+def add(a, b):
+    return a + b
+
+
+Go:
+func add(a int, b int) int {
+    return a + b
+}
+
+
+9. Practical backend example
+Let's connect functions with your backend experience.
+
+Imagine an API receives a customer's order.
+
+We can divide the business logic into reusable functions.
+def calculate_total(price, quantity):
+    return price * quantity
+
+
+def apply_discount(total, discount):
+    return total - (total * discount / 100)
+
+
+def process_order(price, quantity, discount):
+    total = calculate_total(price, quantity)
+    final_amount = apply_discount(total, discount)
+
+    return final_amount
+
+
+amount = process_order(1000, 2, 10)
+
+print("Final amount:", amount)
+
+
+Output:
+Final amount: 1800.0
+
+
+Notice how we divided the business logic into smaller functions.

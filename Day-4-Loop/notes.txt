@@ -1,0 +1,217 @@
+1. What is a loop?
+A loop allows us to execute a block of code repeatedly without writing the same code multiple times.
+
+For example, instead of:
+print(1)
+print(2)
+print(3)
+print(4)
+print(5)
+
+
+We can write:
+for i in range(1, 6):    
+    print(i)
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+2. For loop
+Use a for loop when you want to iterate over a sequence or a known range of values.
+
+
+Example:
+for i in range(1, 6):   
+    print(i)
+
+
+Understanding range()
+Syntax	Meaning	Output
+range(5)	0 to 4	0, 1, 2, 3, 4
+range(1, 6)	1 to 5	1, 2, 3, 4, 5
+range(2, 11, 2)	Even numbers	2, 4, 6, 8, 10
+range(10, 0, -1)	Reverse counting	10 to 1
+Remember:   The stop value is excluded.
+Example 1:  Sum of numbers from 1 to 10
+total = 0for i in range(1, 11):    
+    total += i
+    print("Total:", total)
+
+
+Output: 55
+Example 2: Iterate over a string
+name = "Python"
+
+for char in name:   
+    print(char)
+
+
+Output:
+P
+y
+t
+h
+o
+n
+
+
+Example 3: Iterate over a list
+languages = ["Python", "Golang", "Java"]
+for language in languages:   
+    print(language)
+
+
+This is particularly useful when processing API responses, records, or collections of data.
+3. While loop
+A while loop executes as long as its condition remains True.
+
+Use it when the number of iterations is not known in advance.
+
+Syntax:
+while condition:    # statements
+
+
+Example 1: Print numbers from 1 to 5
+i = 1
+while i <= 5:    
+    print(i)    
+    i += 1
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+How does it work?
+Iteration	i	Condition	Action
+1	1	True	Print 1
+2	2	True	Print 2
+3	3	True	Print 3
+4	4	True	Print 4
+5	5	True	Print 5
+6	6	False	Stop
+Important: Always ensure the condition eventually becomes False, otherwise you may create an infinite loop.
+Example 2: Sum of numbers using while
+i = 1
+total = 0
+while i <= 10:    
+    total += i    
+    i += 1
+print("Total:", total)
+
+
+Output: 55
+Example 3: Login attempts
+attempts = 3
+
+while attempts > 0:
+    password = input("Enter password: ")
+
+    if password == "python123":
+        print("Login successful")
+        break
+    else:
+        attempts -= 1
+        print("Invalid password")
+
+if attempts == 0:
+    print("Account locked")
+
+This is a practical example of a while loop because we don't know how many attempts will be needed before success.
+4. For loop vs While loop
+Feature	For loop	While loop
+Usage	Iterate over sequences/ranges	Repeat while condition is true
+Iterations	Often known	Often unknown
+Initialization	Usually handled by iterable	Usually done before loop
+Increment	Usually automatic through iteration	Usually manual
+Infinite loop risk	Lower	Higher if condition isn't updated
+Go comparison:
+
+Python:
+for i in range(5):    print(i)
+
+
+Go:
+for i := 0; i < 5; i++ {
+    fmt.Println(i)
+}
+
+
+Python's while equivalent is also written using for in Go:
+for condition {
+    // statements
+}
+
+
+5. Nested loops
+A loop inside another loop is called a nested loop.
+
+Example:
+for i in range(1, 4):    
+    for j in range(1, 4):        
+    print(i, j)
+
+
+Output:
+1 1
+1 2
+1 3
+2 1
+2 2
+2 3
+3 1
+3 2
+3 3
+
+
+The inner loop completes all its iterations for every iteration of the outer loop.
+
+Interview point: If the outer loop runs N times and the inner loop runs M times, the total iterations are N × M.
+
+6. Important loop concepts
+break
+Immediately terminates the loop.
+
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+
+
+Output: 1 2
+
+continue
+Skips the current iteration and moves to the next one.
+
+for i in range(1, 4):
+    print(i)
+else:
+    print("Loop completed")
+
+
+Output: 1 2 4 5
+
+else with loops
+Python supports else with both for and while. It executes when the loop finishes normally, without encountering break.
+
+for i in range(1, 4):
+    print(i)
+else:
+    print("Loop completed")
+
+
+Output:
+1
+2
+3
+Loop completed

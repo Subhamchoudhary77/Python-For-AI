@@ -1,0 +1,238 @@
+1. What are control statements?
+Control statements determine which block of code executes and how many times it executes.
+
+Python control statements can be divided into three major categories:
+Control Statements
+
+Decision
+
+if, elif, else
+
+
+Iteration
+
+for, while
+
+
+Jump
+
+break, continue, pass
+
+
+
+
+2. Decision-making statements
+A. if statement
+Executes a block only when the condition is true.
+age = 25
+if age >= 18:    
+    print("Eligible to vote")
+
+
+Output:
+Eligible to vote
+
+
+B. if-else statement
+Executes one block if the condition is true and another if false.
+age = 16
+if age >= 18:    
+    print("Eligible")
+else:    
+    print("Not eligible")
+
+
+Output:
+Not eligible
+
+
+C. if-elif-else statement
+Used when you have multiple conditions.
+marks = 75
+if marks >= 90:    
+    print("Grade A")
+elif marks >= 75:    
+    print("Grade B")
+elif marks >= 60:   
+    print("Grade C")
+else:    
+    print("Grade D")
+
+
+Output:
+Grade B
+
+
+Important: Python checks conditions from top to bottom. Once a condition is true, it executes that block and skips the remaining conditions.
+D. Nested if
+An if statement inside another if statement.
+
+age = 25
+has_license = True
+
+if age >= 18:
+    if has_license:
+        print("Allowed to drive")
+    else:
+        print("License required")
+else:
+    print("Underage")
+
+FDE use case: checking user age first and then checking their permissions.
+3. Loops – Iteration statements
+Loops help execute a block of code repeatedly.
+A. for loop
+Used when iterating over a sequence or collection.
+for i in range(1, 6):    
+    print(i)
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+Understanding range():
+Expression	Output
+range(5)	0, 1, 2, 3, 4
+range(1, 5)	1, 2, 3, 4
+range(1, 10, 2)	1, 3, 5, 7, 9
+Example: Iterating over a list.
+employees = ["Amit", "Rahul", "Priya"]
+for employee in employees:    
+    print(employee)
+
+
+B. while loop
+Executes repeatedly while a condition remains true.
+count = 1
+while count <= 5:    
+    print(count)    
+    count += 1
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+Difference between for and while
+for loop	while loop
+Iterates over a sequence or range	Runs while a condition is true
+Often used when iterating collections	Often used when repetition depends on a condition
+Example: process employee list	Example: retry an API call
+4. Jump statements
+These statements change the normal flow of a loop.
+A. break
+Terminates the loop immediately.
+for i in range(1, 6):    
+    if i == 3:        
+        break    
+    print(i)
+
+
+Output:
+1
+2
+
+
+B. continue
+Skips the current iteration and moves to the next one.
+for i in range(1, 6):    
+    if i == 3:       
+        continue   
+    print(i)
+
+
+Output:
+1
+2
+4
+5
+
+
+C. pass
+Does nothing. It acts as a placeholder when Python requires a statement.
+for i in range(1, 6):    
+    if i == 3:        
+        pass   
+    print(i)
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+5. Loop with else
+Python supports an else block with loops.
+
+The else block executes when the loop finishes normally, without encountering break.
+for i in range(1, 4):    
+    print(i)
+else:    
+    print("Loop completed")
+
+
+Output:
+1
+2
+3
+Loop completed
+
+
+If the loop encounters break, the else block won't execute.
+6. Practical FDE example: API retry logic
+Imagine an application calls an external API and retries when it fails.
+
+max_retries = 3
+
+for attempt in range(1, max_retries + 1):
+
+    print(f"API attempt: {attempt}")
+
+    api_success = attempt == 3
+
+    if api_success:
+        print("API call successful")
+        break
+    else:
+        print("API call failed")
+
+
+Output:
+API attempt: 1
+API call failed
+API attempt: 2
+API call failed
+API attempt: 3
+API call successful
+
+
+This combines:
+- for loop
+- if-else
+- break
+- Comparison operators
+
+In production, retry logic also needs timeout handling, backoff and error classification.
+
+7. Python vs Go comparison
+Since you already know Go, understand these syntax differences:
+Concept	Python	Go
+Conditional	if condition:	if condition {}
+Multiple conditions	elif	else if
+For loop	for i in range(5):	for i := 0; i < 5; i++ {}
+While equivalent	while condition:	for condition {}
+Break	break	break
+Continue	continue	continue
+Placeholder	pass	No direct equivalent

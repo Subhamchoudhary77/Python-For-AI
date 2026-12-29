@@ -1,0 +1,217 @@
+1. What is a List?
+A list is an ordered, mutable collection of elements.
+
+It allows you to:
+- Store multiple values in one variable.
+- Store duplicate values.
+- Store different data types.
+- Add, update and remove elements.
+Example:
+numbers = [10, 20, 30, 40, 50]
+
+names = ["Rahul", "Amit", "Subham"]
+
+mixed_data = [10, "Python", 25.5, True]
+
+
+Go comparison:
+numbers := []int{10, 20, 30, 40, 50}
+
+
+Python lists are similar to Go slices, although their implementation and type rules differ.
+2. How to access list elements
+Python uses zero-based indexing.
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[0])  # 10
+print(numbers[1])  # 20
+print(numbers[4])  # 50
+
+
+List indexing
+10
+
+Index 0
+
+20
+
+Index 1
+
+30
+
+Index 2
+
+40
+
+Index 3
+
+50
+
+Index 4
+
+
+
+Negative indexing
+You can also access elements from the end.
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[-1])  # 50
+print(numbers[-2])  # 40
+print(numbers[-3])  # 30
+
+
+3. List slicing
+Slicing extracts a portion of a list.
+
+Syntax:
+list_name[start:stop:step]
+
+
+Remember: the stop index is excluded.
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])  # [20, 30, 40]
+print(numbers[:3])   # [10, 20, 30]
+print(numbers[2:])   # [30, 40, 50]
+print(numbers[::2])  # [10, 30, 50]
+print(numbers[::-1]) # [50, 40, 30, 20, 10]
+
+
+4. List is mutable
+Mutable means you can change the original list after creating it.
+numbers = [10, 20, 30]
+
+numbers[1] = 100
+
+print(numbers)
+
+
+Output:
+[10, 100, 30]
+
+
+Compare with Go: slices also allow you to modify elements through their indices.
+5. Important list methods
+These are essential for interviews and practical Python development.
+Method	Purpose	Example
+append()	Add one element at end	a.append(60)
+extend()	Add multiple elements	a.extend([60,70])
+insert()	Insert at specific index	a.insert(1,15)
+remove()	Remove first matching value	a.remove(20)
+pop()	Remove and return element	a.pop()
+sort()	Sort original list	a.sort()
+reverse()	Reverse original list	a.reverse()
+index()	Find first matching index	a.index(30)
+count()	Count occurrences	a.count(10)
+clear()	Remove all elements	a.clear()
+Example: append vs extend
+numbers = [10, 20, 30]
+
+numbers.append(40)
+print(numbers)
+
+numbers.extend([50, 60])
+print(numbers)
+
+
+Output:
+[10, 20, 30, 40]
+[10, 20, 30, 40, 50, 60]
+
+
+Important difference:
+a = [1, 2]
+a.append([3, 4])
+print(a)
+# [1, 2, [3, 4]]
+
+b = [1, 2]
+b.extend([3, 4])
+print(b)
+# [1, 2, 3, 4]
+
+
+6. Iterating through a list
+Using a normal for loop:
+names = ["Rahul", "Amit", "Subham"]
+
+for name in names:
+    print(name)
+
+
+Using indexes:
+names = ["Rahul", "Amit", "Subham"]
+
+for i in range(len(names)):
+    print(i, names[i])
+
+
+Using enumerate():
+names = ["Rahul", "Amit", "Subham"]
+
+for index, name in enumerate(names):
+    print(index, name)
+
+
+enumerate() is often the cleanest option when you need both the index and value.
+7. Useful built-in functions
+numbers = [10, 20, 30, 40, 50]
+
+print(len(numbers))  # 5
+print(sum(numbers))  # 150
+print(max(numbers))  # 50
+print(min(numbers))  # 10
+print(sorted(numbers, reverse=True))
+
+
+Note: sorted() returns a new sorted list, whereas sort() modifies the original list.
+8. List comprehension
+This is a very useful Python feature.
+
+Suppose you want squares of numbers from 1 to 5.
+
+Traditional approach:
+squares = []
+
+for i in range(1, 6):
+    squares.append(i * i)
+
+print(squares)
+
+
+List comprehension:
+squares = [i * i for i in range(1, 6)]
+
+print(squares)
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+With a condition:
+even_numbers = [i for i in range(1, 11) if i % 2 == 0]
+
+print(even_numbers)
+
+
+Output:
+[2, 4, 6, 8, 10]
+
+
+9. Practical backend example
+Imagine an API returns a list of users:
+users = [
+    {"id": 1, "name": "Rahul", "active": True},
+    {"id": 2, "name": "Amit", "active": False},
+    {"id": 3, "name": "Subham", "active": True}
+]
+
+active_users = [
+    user for user in users if user["active"]
+]
+
+print(active_users)
+
+
+This is a common pattern when filtering API response data.

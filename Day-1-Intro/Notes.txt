@@ -1,0 +1,58 @@
+Introduction To Python
+
+Python is a high-level, general-purpose, interpreted programming language known for its simple syntax and readability.
+
+Key Features:
+
+Easy to learn	   Simple, readable syntax
+High-level	       Abstracts low-level hardware details
+Interpreted	       Executes through an interpreter
+Dynamically typed  No need to declare variable types explicitly
+Object-oriented	   Supports classes and objects
+Cross-platform	   Runs on Windows, Linux and macOS
+Open-source	       Free to use and modify
+Large ecosystem	   Thousands of libraries and frameworks
+
+Why is Python preferred for AI development?
+
+Python is widely preferred for AI development because of its extensive ecosystem of libraries and frameworks, such as NumPy, Pandas, PyTorch, TensorFlow and Scikit-learn. 
+It provides simple and readable syntax, which allows developers to focus on implementing AI solutions rather than low-level programming details. 
+Additionally, Python integrates well with GPUs, cloud platforms, LLM APIs and modern AI frameworks. 
+Although Python may not be the fastest language itself, its optimized underlying libraries provide high computational performance.
+
+
+Python Data Types
+Numeric Types
+
+int · float · complex
+
+Sequence Types
+
+str · list · tuple · range
+
+Mapping Type
+
+dict
+
+Set Types
+
+set · frozenset
+
+Boolean Type
+
+bool
+
+None Type
+
+NoneType
+
+Data type	Mutable / Immutable
+int	Immutable
+float	Immutable
+bool	Immutable
+str	Immutable
+list	Mutable
+tuple	Immutable
+set	Mutable
+dict	Mutable
+frozenset	Immutable

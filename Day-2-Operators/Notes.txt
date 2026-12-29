@@ -1,0 +1,108 @@
+Types of operators in Python
+
+Python has seven major categories of operators.
+1. Arithmetic
+
+Mathematical calculations
+
+a = 20
+b = 6
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** 2)
+
+print(10 / 3)  3.3333333
+print(10 // 3)  3
+
+- / performs true division and returns a float.
+- // performs floor division and rounds down to the nearest integer value (though the result can be a float if an operand is a float).
+
+
+2. Comparison
+
+Compare two values
+
+age = 25
+
+print(age == 25)
+print(age != 18)
+print(age > 18)
+print(age < 18)
+
+
+3. Assignment
+
+Assign and update values
+
+x = 10
+
+x += 5
+print(x)  # 15
+
+x *= 2
+print(x)  # 30
+
+x -= 10
+print(x)  # 20
+
+
+4. Logical
+
+Combine conditional expressions
+age = 25
+has_license = True
+
+if age >= 18 and has_license:
+    print("Can drive")
+
+is_admin = False
+is_manager = True
+
+if is_admin or is_manager:
+    print("Access granted")
+
+is_logged_in = False
+
+print(not is_logged_in)        
+
+
+5. Bitwise
+
+Perform operations on binary bits
+
+
+6. Membership
+
+Check whether an element exists
+
+Two operators:
+- in
+- not in
+
+languages = ["Python", "Go", "Java"]
+
+print("Python" in languages)
+print("C++" in languages)
+print("C++" not in languages)
+
+
+7. Identity
+
+Check whether two references point to the same object
+
+Two operators:
+- is
+- is not
+
+a = [1, 2, 3]
+b = a
+c = [1, 2, 3]
+
+print(a is b)
+print(a is c)
+print(a == c)
