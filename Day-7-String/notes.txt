@@ -1,0 +1,237 @@
+1. What is a String?
+
+A string is a sequence of characters enclosed in quotes.
+name = "Subham"
+language = 'Python'
+message = """Python is useful for AI development."""
+
+
+Python supports:
+- Single quotes ' '
+- Double quotes " "
+- Triple quotes ''' ''' or """ """
+
+Go comparison:
+name := "Subham"
+
+
+Both languages support strings, but Python strings are immutable.
+
+2. String indexing
+Like lists, strings use zero-based indexing.
+language = "Python"
+
+print(language[0])  # P
+print(language[1])  # y
+print(language[5])  # n
+
+
+String indexing
+P
+
+0
+
+y
+
+1
+
+t
+
+2
+
+h
+
+3
+
+o
+
+4
+
+n
+
+5
+
+
+
+Negative indexing
+language = "Python"
+
+print(language[-1])  # n
+print(language[-2])  # o
+print(language[-3])  # h
+
+
+3. String slicing
+Slicing extracts a portion of a string.
+
+Syntax:
+string[start:stop:step]
+
+
+Examples:
+language = "Python"
+
+print(language[0:3])  # Pyt
+print(language[2:6])  # thon
+print(language[:3])   # Pyt
+print(language[3:])   # hon
+print(language[::-1]) # nohtyP
+
+
+Remember: the stop index is excluded.
+
+4. Strings are immutable
+This is an important interview concept.
+
+Immutable means you cannot modify individual characters of an existing string.
+
+Example:
+name = "Python"
+
+name[0] = "J"  # TypeError
+
+
+Instead, create a new string:
+name = "Python"
+name = "J" + name[1:]
+
+print(name)
+
+
+Output:
+Jython
+
+
+Go comparison: Go strings are also immutable. You cannot directly change an individual character in a string.
+
+5. Important string methods
+
+These are frequently used in Python development.
+Method	Purpose	Example
+upper()	Convert to uppercase	"""hello"".upper()"
+lower()	Convert to lowercase	"""HELLO"".lower()"
+title()	Capitalize each word	"""hello world"".title()"
+capitalize()	Capitalize first character	"""hello"".capitalize()"
+strip()	Remove surrounding whitespace	""" hi "".strip()"
+lstrip()	Remove left whitespace	""" hi"".lstrip()"
+rstrip()	Remove right whitespace	"""hi "".rstrip()"
+replace()	Replace text	"""hello"".replace(""h"",""j"")"
+split()	Split into a list	"""a,b,c"".split("","")"
+join()	Join strings	""","".join([""a"",""b""])"
+find()	Find substring position	"""python"".find(""t"")"
+count()	Count occurrences	"""banana"".count(""a"")"
+startswith()	Check beginning	"""python"".startswith(""py"")"
+endswith()	Check ending	"""python"".endswith(""on"")"
+Example
+message = "  hello python  "
+
+print(message.upper())
+print(message.lower())
+print(message.strip())
+print(message.replace("python", "AI"))
+
+
+6. Iterating through strings
+You can use a for loop to access each character.
+word = "Python"
+
+for char in word:
+    print(char)
+
+
+Output:
+P
+y
+t
+h
+o
+n
+
+
+You can also iterate using indexes:
+word = "Python"
+
+for i in range(len(word)):
+    print(i, word[i])
+
+
+7. Split and Join
+These are especially useful when processing text and API data.
+Split
+Converts a string into a list.
+message = "Python is useful for AI"
+
+words = message.split()
+
+print(words)
+
+
+Output:
+['Python', 'is', 'useful', 'for', 'AI']
+
+
+Split using a specific delimiter:
+data = "Rahul,Amit,Subham"
+
+names = data.split(",")
+
+print(names)
+
+
+Output:
+['Rahul', 'Amit', 'Subham']
+
+
+Join
+Converts a list of strings into one string.
+names = ["Rahul", "Amit", "Subham"]
+
+result = ", ".join(names)
+
+print(result)
+
+
+Output:
+Rahul, Amit, Subham
+
+
+8. String formatting – f-strings
+You already used f-strings in previous assignments.
+name = "Subham"
+age = 28
+role = "Backend Developer"
+
+message = f"My name is {name}, I am {age} years old and work as a {role}."
+
+print(message)
+
+
+Output:
+My name is Subham, I am 28 years old and work as a Backend Developer.
+
+
+You can also perform calculations inside f-strings:
+price = 1000
+discount = 10
+
+print(f"Final price: {price - (price * discount / 100)}")
+
+
+9. Useful string checks
+text = "Python123"
+
+print(text.isalpha())   # False
+print(text.isdigit())   # False
+print(text.isalnum())   # True
+print(text.isspace())   # False
+print(text.islower())   # False
+print(text.isupper())   # False
+
+
+Method	Meaning
+isalpha()	Only alphabetic characters
+isdigit()	Only digits
+isalnum()	Only letters and digits
+isspace()	Only whitespace
+islower()	All cased letters lowercase
+isupper()	All cased letters uppercase
