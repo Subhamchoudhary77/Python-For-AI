@@ -12,7 +12,8 @@ for AI Engineering and Forward Deployed Engineer roles.
 | Day 3 | Control Statements | Completed |
 | Day 4 | Loops | Completed |
 | Day 5 | Functions | Completed |
-| Day 6 | Lists | In Progress |
+| Day 6 | Lists | Completed |
+| Day 7 | String | Completed |
 
 ## Goals
 
