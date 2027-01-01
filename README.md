@@ -14,6 +14,7 @@ for AI Engineering and Forward Deployed Engineer roles.
 | Day 5 | Functions | Completed |
 | Day 6 | Lists | Completed |
 | Day 7 | String | Completed |
+| Day 8 | Tuple and Sets | Completed |
 
 ## Goals
 

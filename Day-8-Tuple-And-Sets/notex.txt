@@ -1,0 +1,349 @@
+1. What is a Tuple?
+
+A tuple is a collection of elements, similar to a list, but tuples are immutable.
+
+Immutable means once a tuple is created, you cannot modify its elements.
+
+Example:
+numbers = (10, 20, 30, 40, 50)
+
+print(numbers)
+print(type(numbers))
+
+
+Output:
+(10, 20, 30, 40, 50)
+<class 'tuple'>
+
+
+2. List vs Tuple
+Feature	List	Tuple
+Syntax	[ ]	( )
+Mutable	Yes	No
+Ordered	Yes	Yes
+Duplicates	Allowed	Allowed
+Indexing	Supported	Supported
+Slicing	Supported	Supported
+
+Example:
+# List
+numbers = [10, 20, 30]
+numbers[0] = 100
+print(numbers)
+
+# Tuple
+numbers = (10, 20, 30)
+numbers[0] = 100  # Error
+
+
+The tuple assignment raises a TypeError.
+3. Accessing Tuple Elements
+Tuples support indexing just like lists.
+fruits = ("Apple", "Banana", "Mango", "Orange")
+
+print(fruits[0])
+print(fruits[2])
+print(fruits[-1])
+
+
+Output:
+Apple
+Mango
+Orange
+
+
+4. Tuple Slicing
+numbers = (10, 20, 30, 40, 50)
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[::-1])
+
+
+Output:
+(20, 30, 40)
+(10, 20, 30)
+(50, 40, 30, 20, 10)
+
+
+5. Tuple with One Element
+This is an important interview question.
+num = (10)
+print(type(num))
+
+
+Output:
+<class 'int'>
+
+
+Why? Because parentheses alone don't create a tuple.
+
+Correct syntax:
+num = (10,)
+print(type(num))
+
+
+Output:
+<class 'tuple'>
+
+
+The comma makes it a tuple.
+
+6. Tuple Methods
+Tuples have two commonly used methods:
+
+count():
+
+Counts how many times an element appears.
+numbers = (10, 20, 10, 30, 10)
+
+print(numbers.count(10))
+
+
+Output: 3
+
+index():
+
+Returns the index of the first occurrence.
+numbers = (10, 20, 30, 40)
+
+print(numbers.index(30))
+
+
+Output: 2
+
+7. Tuple Unpacking
+You can assign tuple elements to separate variables.
+employee = ("Rahul", 28, "Developer")
+
+name, age, role = employee
+
+print(name)
+print(age)
+print(role)
+
+
+Output:
+Rahul
+28
+Developer
+
+
+This is called tuple unpacking.
+8. Why use tuples?
+Consider a user record:
+user_location = (28.6139, 77.2090)
+
+
+You may want to represent a fixed coordinate pair that should not be accidentally modified.
+
+Other examples:
+- Fixed configuration values.
+- Database records returned as rows.
+- Returning multiple values from a function.
+- Coordinates and RGB color values.
+Example of returning multiple values:
+def calculate(a, b):
+    return a + b, a - b
+
+result = calculate(20, 10)
+
+print(result)
+
+
+Output:
+(30, 10)
+
+
+Python returns these values packed into a tuple.
+
+Part 2: Sets
+
+1. What is a Set?
+A set is a collection of unique elements.
+
+The most important property is that duplicate values are automatically removed.
+
+Example:
+numbers = {10, 20, 30, 20, 10}
+
+print(numbers)
+
+
+Output:
+{10, 20, 30}
+
+
+Notice that duplicates are removed.
+2. Important properties of Sets
+Feature	Set
+Ordered	No guaranteed positional order
+Mutable	Yes
+Duplicates	Not allowed
+Indexing	Not supported
+Slicing	Not supported
+
+Example:
+numbers = {10, 20, 30}
+
+print(numbers[0])  # Error
+
+
+Sets don't support indexing because they are not positional collections.
+3. Creating an Empty Set
+Be careful here!
+numbers = {}
+
+
+This creates an empty dictionary, not a set.
+
+Correct way:
+numbers = set()
+
+
+4. Adding Elements
+Use add():
+numbers = {10, 20, 30}
+
+numbers.add(40)
+
+print(numbers)
+
+
+Output:
+{10, 20, 30, 40}
+
+
+Adding an existing element does not create a duplicate.
+numbers.add(20)
+
+
+The set remains unchanged.
+5. Removing Elements
+remove():
+numbers = {10, 20, 30}
+
+numbers.remove(20)
+print(numbers)
+
+
+Raises a KeyError if the element doesn't exist.
+
+discard():
+numbers.discard(50)
+
+
+Does not raise an error if the element doesn't exist.
+
+pop():
+numbers.pop()
+
+
+Removes and returns an arbitrary element. Don't rely on which element it removes.
+
+6. Set Operations
+This is one of the most important parts of sets.
+
+Consider:
+A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+
+
+A. Union
+Combines all unique elements from both sets.
+print(A | B)
+
+
+Output:
+{1, 2, 3, 4, 5, 6}
+
+
+You can also use A.union(B).
+commons.wikimedia.org
+
+
+B. Intersection
+Returns elements common to both sets.
+print(A & B)
+
+
+Output:
+{3, 4}
+
+
+You can also use A.intersection(B).
+eion.com.tw
+
+
+C. Difference
+Returns elements present in A but not in B.
+print(A - B)
+
+
+Output:
+{1, 2}
+
+
+Reverse it:
+print(B - A)
+
+
+Output:
+{5, 6}
+
+
+commons.wikimedia.org
+
+
+D. Symmetric Difference
+Returns elements that are in either set, but not in both.
+print(A ^ B)
+
+
+Output:
+{1, 2, 5, 6}
+
+
+Part 3: Practical Backend Examples
+
+Since you're learning Python for FDE, let's connect these concepts to backend development.
+
+Example 1: Remove duplicate user IDs
+Imagine an API receives duplicate user IDs.
+user_ids = [101, 102, 103, 101, 102, 104]
+
+unique_ids = set(user_ids)
+
+print(unique_ids)
+
+
+Duplicates are removed automatically.
+Example 2: Find common users between two systems
+system_a = {101, 102, 103, 104}
+system_b = {103, 104, 105, 106}
+
+common_users = system_a & system_b
+
+print(common_users)
+
+
+Output:
+{103, 104}
+
+
+Example 3: Tuple for fixed configuration
+server_config = ("localhost", 8080)
+
+host, port = server_config
+
+print(host)
+print(port)
+
+
+Part 4: Tuples vs Sets vs Lists vs Dictionaries
+Feature	List	Tuple	Set	Dictionary
+Syntax	[]	()	{}	{key: value}
+Mutable	Yes	No	Yes	Yes
+Ordered	Yes	Yes	No guaranteed order	Yes
+Duplicates	Yes	Yes	No	Keys unique
+Indexing	Yes	Yes	No	By key
